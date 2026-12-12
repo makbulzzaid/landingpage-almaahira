@@ -14,21 +14,62 @@ const NAV_ITEMS = [
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+
+    const updateNavState = () => {
+      rafId = 0;
       setScrolled(window.scrollY > 80);
+
+      const triggerY = window.innerHeight * 0.35;
+      let current: string | null = null;
+
+      for (const item of NAV_ITEMS) {
+        const section = document.querySelector(item.href);
+        if (!section) continue;
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = item.href;
+        }
+      }
+
+      // Clear highlight once user scrolls into the pre-footer / footer
+      const prefooter = document.querySelector('.prefooter');
+      if (prefooter && prefooter.getBoundingClientRect().top <= triggerY) {
+        current = null;
+      }
+
+      setActiveHref(current);
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateNavState);
+      }
+    };
+
+    updateNavState();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!href.startsWith('#')) return;
     e.preventDefault();
     setDrawerOpen(false);
+    if (href === '#top') {
+      setActiveHref(null);
+    } else {
+      setActiveHref(href);
+    }
     const el = document.querySelector(href);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -50,16 +91,27 @@ export function Navbar() {
           </a>
 
           <div className="nav-links">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="nav-link"
-                onClick={(e) => handleNavClick(e, item.href)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
+                  aria-current={isActive ? 'location' : undefined}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      className="nav-link__pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="nav-link__label">{item.label}</span>
+                </a>
+              );
+            })}
           </div>
 
           <div className="nav-actions">
@@ -113,16 +165,21 @@ export function Navbar() {
             </div>
 
             <div className="mobile-drawer__links">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="mobile-drawer__link"
-                  onClick={(e) => handleNavClick(e, item.href)}
-                >
-                  {item.label}
-                </a>
-              ))}
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeHref === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={`mobile-drawer__link ${isActive ? 'mobile-drawer__link--active' : ''}`}
+                    aria-current={isActive ? 'location' : undefined}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && <span className="mobile-drawer__active-dot" aria-hidden="true" />}
+                  </a>
+                );
+              })}
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
