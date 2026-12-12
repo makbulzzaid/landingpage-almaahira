@@ -119,7 +119,7 @@ export const SCHOOL_CONTACTS = {
 export const HERO_METRICS = [
   { value: '1.626', label: 'Santri Aktif (Dapodik 2026/2027)' },
   { value: 'A', label: 'Akreditasi SMP & SMA' },
-  { value: '86,16%', label: 'Kelulusan PTN & PTLN' },
+  { value: '86,16%', label: 'Alumni Angkatan 3 lolos PTN & PTLN' },
   { value: '115', label: 'Guru (97%+ Berkualifikasi)' },
 ];
 
@@ -574,4 +574,111 @@ export const STUDENT_DISTRIBUTION = [
   'Sulawesi',
   'Papua',
   'Johor, Malaysia',
+];
+
+export interface RegistrationStep {
+  number: string;
+  title: string;
+  summary: string;
+  note: string;
+}
+
+export const REGISTRATION_STEPS: RegistrationStep[] = [
+  {
+    number: '01',
+    title: 'Konsultasi & Daftar Online',
+    summary:
+      'Hubungi Admin PPDB Putra atau Putri untuk memastikan ketersediaan kuota dan jadwal tes terbaru, lalu isi formulir pendaftaran melalui portal resmi PPDB.',
+    note: 'Tersedia layanan konsultasi langsung via WhatsApp',
+  },
+  {
+    number: '02',
+    title: 'Tes Masuk (Offline / Online)',
+    summary:
+      'Calon santri mengikuti rangkaian seleksi masuk. Bagi keluarga di luar Malang atau luar pulau, tes tersedia secara online tanpa harus hadir ke kampus.',
+    note: 'Fleksibel untuk peserta dari seluruh Indonesia & luar negeri',
+  },
+  {
+    number: '03',
+    title: 'Pengumuman Hasil Seleksi',
+    summary:
+      'Hasil kelulusan disampaikan langsung oleh panitia PPDB disertai informasi teknis tahapan daftar ulang dan rincian administrasi resmi.',
+    note: 'Transparan melalui kanal resmi Admin PPDB',
+  },
+  {
+    number: '04',
+    title: 'Daftar Ulang & Persiapan Asrama',
+    summary:
+      'Menyelesaikan daftar ulang untuk mengunci kursi kuota, dilanjutkan panduan perlengkapan asrama, adaptasi bahasa, dan jadwal kedatangan santri baru.',
+    note: 'Kursi dikunci setelah daftar ulang dikonfirmasi',
+  },
+];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'indent',
+    question: 'Kapan waktu terbaik mendaftar? Bagaimana sistem Indent / Rolling bekerja?',
+    answer:
+      'PPDB Al-Maahira menggunakan sistem Indent / Rolling yang terdiri dari 2 gelombang dan ditutup sewaktu-waktu apabila kuota terpenuhi. Orang tua sudah dapat mendaftarkan ananda sejak kelas 4 SD (untuk jenjang SMP) atau sejak kelas 7 SMP (untuk jenjang SMA).',
+  },
+  {
+    id: 'biaya',
+    question: 'Berapa biaya masuk dan SPP bulanan? Apa saja yang sudah termasuk?',
+    answer:
+      'Rincian biaya resmi disampaikan langsung oleh Admin PPDB Putra maupun Putri agar sesuai tahun ajaran dan gelombang aktif. Sebagai gambaran layanan, laundry seragam sudah termasuk dalam SPP, sedangkan biaya kegiatan outing, wisuda, dan program overseas dibayarkan terpisah.',
+  },
+  {
+    id: 'tes-online',
+    question: 'Kami berdomisili di luar Malang / luar Jawa — apakah tes masuk bisa online?',
+    answer:
+      'Bisa. Seleksi masuk Al-Maahira tersedia dalam pilihan offline di kampus maupun online dari rumah. Santri Al-Maahira saat ini berasal dari berbagai daerah mulai Jawa Timur, Kalimantan, Sumatera, Sulawesi, Papua, hingga Johor, Malaysia.',
+  },
+  {
+    id: 'hp-komunikasi',
+    question: 'Apakah santri boleh membawa HP? Bagaimana orang tua berkomunikasi dengan anak?',
+    answer:
+      'Santri tidak diperkenankan membawa HP pribadi agar fokus pada ibadah, belajar, dan pergaulan sehat. Komunikasi dengan orang tua terjadwal 1 kali sepekan setiap hari Ahad (sekitar 20 menit) menggunakan HP resmi musyrifah/pengasuh.',
+  },
+  {
+    id: 'kunjungan',
+    question: 'Seberapa sering orang tua boleh menjenguk, dan kapan santri boleh izin pulang?',
+    answer:
+      'Orang tua dapat berkunjung 1 kali setiap bulan pada akhir pekan pukul 07.00–16.00 WIB. Adapun izin pulang di luar jadwal libur hanya diberikan untuk keperluan keluarga inti, yaitu sakit parah, meninggal dunia, pernikahan keluarga inti, atau ibadah umroh/haji.',
+  },
+  {
+    id: 'bahasa',
+    question: 'Anak saya belum lancar bahasa Inggris atau Arab, apakah akan kesulitan?',
+    answer:
+      'Tidak perlu khawatir. Meski bahasa pengantar harian menggunakan bahasa Inggris dan Arab, pada semester pertama Bahasa Indonesia tetap digunakan secara berdampingan sehingga santri baru dapat beradaptasi dengan nyaman dan bertahap.',
+  },
+  {
+    id: 'makan-kesehatan',
+    question: 'Bagaimana pola makan dan penanganan kesehatan santri di asrama?',
+    answer:
+      'Santri mendapatkan layanan makan teratur 3 kali sehari. Untuk kesehatan, kampus dilengkapi Al-Maahira Medical Center (AMC) beserta layanan perawatan gigi sehingga kondisi kesehatan santri terpantau dengan baik.',
+  },
+  {
+    id: 'uang-saku',
+    question: 'Bagaimana pengelolaan uang saku santri agar aman dan terkontrol?',
+    answer:
+      'Pengelolaan uang saku santri dapat dilakukan secara tunai maupun non-tunai melalui sistem E-Santri, sehingga transaksi harian di lingkungan kampus lebih tertib dan mudah dipantau.',
+  },
+  {
+    id: 'laptop',
+    question: 'Apakah santri membutuhkan laptop? Apa spesifikasi minimalnya?',
+    answer:
+      'Ya, untuk menunjang kegiatan belajar digital. Spesifikasi minimal yang dianjurkan adalah prosesor Intel Core i3 atau AMD Ryzen 3 Generasi 10 ke atas, RAM 8 GB, dan penyimpanan SSD 256 GB.',
+  },
+  {
+    id: 'afiliasi',
+    question: 'Apakah Al-Maahira berafiliasi dengan ormas keagamaan tertentu?',
+    answer:
+      'Tidak. Al-Maahira IIBS Malang berdiri di bawah Yayasan Pendidikan Tazkiyatun Nafsi Malang, tidak berafiliasi dengan ormas tertentu, dan menyelenggarakan pendidikan berlandaskan Al-Qur’an dan As-Sunnah dengan pendekatan Friendly Education.',
+  },
 ];

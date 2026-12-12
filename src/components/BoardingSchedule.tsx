@@ -1,3 +1,4 @@
+import { useChooserLink } from './ContactChooser';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -7,7 +8,7 @@ import {
   EKSKUL_SMA,
   EKSKUL_SMP,
 } from '../data/almaahiraData';
-import { buildWhatsAppUrl } from '../utils/salesContact';
+
 
 type TabKey = 'jadwal' | 'ekskul-smp' | 'ekskul-sma' | 'pengasuhan';
 
@@ -19,6 +20,7 @@ const TABS: { key: TabKey; label: string }[] = [
 ];
 
 export function BoardingSchedule() {
+  const chooserLink = useChooserLink();
   const [activeTab, setActiveTab] = useState<TabKey>('jadwal');
 
   const isScheduleLike = activeTab === 'jadwal' || activeTab === 'pengasuhan';
@@ -39,9 +41,7 @@ export function BoardingSchedule() {
               dipandu musyrif/musyrifah dengan keseimbangan ibadah, akademik, dan minat bakat.
             </p>
             <a
-              href={buildWhatsAppUrl('putri', 'kehidupan asrama dan program ekstrakurikuler')}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...chooserLink('asrama', 'kehidupan asrama dan program ekstrakurikuler')}
               className="pill-btn pill-btn--white"
               id="schedule-cta-wa"
             >

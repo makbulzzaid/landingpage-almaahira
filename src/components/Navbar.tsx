@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { buildWhatsAppUrl } from '../utils/salesContact';
+import { waLinkProps } from '../utils/salesContact';
+import { useChooserLink } from './ContactChooser';
 
 const NAV_ITEMS = [
   { label: 'Kurikulum', href: '#kurikulum' },
-  { label: 'Asrama & Ekskul', href: '#asrama' },
-  { label: 'Fasilitas', href: '#fasilitas' },
+  { label: 'Asrama', href: '#asrama' },
   { label: 'Jenjang', href: '#jenjang' },
-  { label: 'Overseas', href: '#overseas' },
   { label: 'Prestasi', href: '#prestasi' },
+  { label: 'Cara Daftar', href: '#daftar' },
+  { label: 'FAQ', href: '#faq' },
 ];
 
 export function Navbar() {
+  const chooserLink = useChooserLink();
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -116,13 +118,11 @@ export function Navbar() {
 
           <div className="nav-actions">
             <a
-              href={buildWhatsAppUrl('putri')}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...chooserLink('navbar', 'kuota & jadwal tes PPDB')}
               className="pill-btn pill-btn--white pill-btn--sm nav-cta-desktop"
               id="nav-cta-ppdb"
             >
-              <span>Konsultasi PPDB</span>
+              <span>Cek Kuota</span>
               <ArrowUpRight size={15} />
             </a>
             <button
@@ -184,18 +184,14 @@ export function Navbar() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <a
-                href={buildWhatsAppUrl('putra')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...waLinkProps('putra', 'drawer')}
                 className="pill-btn pill-btn--white"
               >
                 <span>Konsultasi PPDB Putra</span>
                 <ArrowUpRight size={16} />
               </a>
               <a
-                href={buildWhatsAppUrl('putri')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...waLinkProps('putri', 'drawer')}
                 className="pill-btn pill-btn--outline-dark"
               >
                 <span>Konsultasi PPDB Putri</span>

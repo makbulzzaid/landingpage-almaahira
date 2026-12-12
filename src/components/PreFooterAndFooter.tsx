@@ -2,9 +2,11 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { SCHOOL_CONTACTS } from '../data/almaahiraData';
 import { CAMPUS_IMAGES } from '../assets/images';
-import { buildWhatsAppUrl, getSalesOverride } from '../utils/salesContact';
+import { getSalesOverride, waLinkProps } from '../utils/salesContact';
+import { useChooserLink } from './ContactChooser';
 
 export function PreFooterAndFooter() {
+  const chooserLink = useChooserLink();
   const sales = getSalesOverride();
 
   return (
@@ -15,6 +17,7 @@ export function PreFooterAndFooter() {
           src={CAMPUS_IMAGES.prefooterCampus}
           alt="Suasana senja di halaman kampus Al-Maahira IIBS Malang"
           className="prefooter__img"
+          loading="lazy"
           decoding="async"
         />
         <div className="prefooter__scrim" />
@@ -40,9 +43,7 @@ export function PreFooterAndFooter() {
 
           <div className="prefooter__ctas">
             <a
-              href={buildWhatsAppUrl('putra')}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...waLinkProps('putra', 'prefooter')}
               className="pill-btn pill-btn--white"
               id="prefooter-wa-putra"
             >
@@ -52,9 +53,7 @@ export function PreFooterAndFooter() {
               <ArrowUpRight size={16} />
             </a>
             <a
-              href={buildWhatsAppUrl('putri')}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...waLinkProps('putri', 'prefooter')}
               className="pill-btn pill-btn--outline-dark"
               id="prefooter-wa-putri"
             >
@@ -81,9 +80,7 @@ export function PreFooterAndFooter() {
                 Nafsi Malang. SMP &amp; SMA Akreditasi A, asrama terpisah Putra &amp; Putri.
               </p>
               <a
-                href={buildWhatsAppUrl('putri')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chooserLink('footer')}
                 className="pill-btn pill-btn--white pill-btn--sm"
               >
                 <span>Konsultasi WhatsApp</span>
@@ -106,17 +103,17 @@ export function PreFooterAndFooter() {
               <h3 className="footer__col-title">Kontak Resmi PPDB</h3>
               <ul className="footer__list">
                 <li>
-                  <a href={buildWhatsAppUrl('putra')} target="_blank" rel="noopener noreferrer">
+                  <a {...waLinkProps('putra', 'footer')}>
                     PPDB Putra: {SCHOOL_CONTACTS.putra.display}
                   </a>
                 </li>
                 <li>
-                  <a href={buildWhatsAppUrl('putri')} target="_blank" rel="noopener noreferrer">
+                  <a {...waLinkProps('putri', 'footer')}>
                     PPDB Putri: {SCHOOL_CONTACTS.putri.display}
                   </a>
                 </li>
                 <li>
-                  <a href={buildWhatsAppUrl('mahadaly')} target="_blank" rel="noopener noreferrer">
+                  <a {...waLinkProps('mahadaly', 'footer')}>
                     Ma&apos;had Aly: {SCHOOL_CONTACTS.mahadaly.display}
                   </a>
                 </li>

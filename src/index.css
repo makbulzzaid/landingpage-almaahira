@@ -1595,3 +1595,442 @@ button {
     animation: none;
   }
 }
+
+/* =========================================
+   HERO CONVERSION REFINEMENTS
+   ========================================= */
+.hero__title--conversion {
+  font-size: clamp(34px, 5.1vw, 66px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 920px;
+}
+
+.hero__micro {
+  margin-top: 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: -0.01em;
+}
+
+.hero__micro-link {
+  color: var(--ink-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+  transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hero__micro-link:hover {
+  text-decoration-color: var(--ink-white);
+}
+
+/* =========================================
+   (08) CARA MENDAFTAR (WHITE SURFACE)
+   ========================================= */
+.steps-section {
+  background-color: var(--bg-white);
+  color: var(--ink-dark);
+  padding: clamp(88px, 10vw, 140px) 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.steps-header-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.step-card {
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card-md);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.step-card__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-top: 6px;
+}
+
+.step-card__summary {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-muted-light);
+  flex: 1;
+}
+
+.step-card__note {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-dark);
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.indent-callout {
+  margin-top: 28px;
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  border-radius: var(--radius-card-md);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.indent-callout__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.indent-callout__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink-white);
+}
+
+.indent-callout__title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.indent-callout__desc {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.indent-callout__desc strong {
+  color: var(--ink-white);
+  font-weight: 600;
+}
+
+/* =========================================
+   (09) FAQ ORANG TUA (STONE SURFACE)
+   ========================================= */
+.faq-section {
+  background-color: var(--bg-stone);
+  color: var(--ink-dark);
+  padding: clamp(88px, 10vw, 140px) 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.faq-list {
+  margin-top: clamp(40px, 5vw, 60px);
+  border-top: 1px solid var(--border-light);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.faq-item__trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: 44px 1fr 32px;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-dark);
+  font-family: inherit;
+}
+
+.faq-item__num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.faq-item__question {
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.faq-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-item--open .faq-item__icon {
+  transform: rotate(45deg);
+  background-color: var(--bg-obsidian);
+  border-color: var(--bg-obsidian);
+  color: var(--ink-white);
+}
+
+.faq-item__panel {
+  overflow: hidden;
+}
+
+.faq-item__answer {
+  padding: 0 48px 24px 60px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-muted-light);
+  max-width: 780px;
+}
+
+/* =========================================
+   PUTRA / PUTRI CONTACT CHOOSER MODAL
+   ========================================= */
+.chooser {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 10, 10, 0.64);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.chooser__panel {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-white);
+  color: var(--ink-dark);
+  border-radius: var(--radius-card-lg);
+  padding: 28px;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.32);
+}
+
+.chooser__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.chooser__title {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.chooser__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: transparent;
+  color: var(--ink-dark);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.chooser__close:hover {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+}
+
+.chooser__options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.chooser__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-card-md);
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-stone);
+  color: var(--ink-dark);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.chooser__option:hover {
+  background-color: var(--bg-obsidian);
+  border-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  transform: translateY(-1px);
+}
+
+.chooser__option-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.chooser__option-desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-muted-light);
+}
+
+.chooser__option:hover .chooser__option-desc {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.chooser__option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-white);
+  color: var(--ink-dark);
+}
+
+.chooser__foot {
+  margin-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted-light);
+}
+
+.chooser__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* =========================================
+   MOBILE STICKY CTA BAR (<= 1080px)
+   ========================================= */
+.mobile-sticky-cta {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .indent-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mobile-sticky-cta {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(10, 10, 10, 0.88);
+    border: 1px solid var(--border-dark-strong);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .mobile-sticky-cta__btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  .sales-banner {
+    bottom: 96px;
+  }
+}
+
+@media (max-width: 680px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-item__trigger {
+    grid-template-columns: 32px 1fr 28px;
+    gap: 12px;
+    padding: 20px 0;
+  }
+
+  .faq-item__answer {
+    padding: 0 0 20px 44px;
+  }
+
+  .chooser {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .chooser__panel {
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px max(24px, env(safe-area-inset-bottom));
+  }
+}

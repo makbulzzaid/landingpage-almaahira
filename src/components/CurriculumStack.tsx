@@ -96,6 +96,7 @@ export function CurriculumStack() {
                   src={pillar.image}
                   alt={pillar.imageAlt}
                   className="stack-card__img"
+                  loading="lazy"
                   decoding="async"
                 />
               </div>

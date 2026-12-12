@@ -72,6 +72,7 @@ export function AboutMarquee() {
                   src={item.src}
                   alt={item.caption}
                   className="marquee-card__img"
+                  loading="lazy"
                   decoding="async"
                 />
               </div>

@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { FACILITIES, PROGRAM_TIERS } from '../data/almaahiraData';
-import { buildWhatsAppUrl } from '../utils/salesContact';
+import { waLinkProps } from '../utils/salesContact';
+import { useChooserLink } from './ContactChooser';
 
 export function FacilitiesAndPrograms() {
+  const chooserLink = useChooserLink();
   return (
     <>
       {/* (03) FASILITAS KAMPUS — 4-COLUMN PORTRAIT GRID */}
@@ -21,9 +23,7 @@ export function FacilitiesAndPrograms() {
                 setiap gedung.
               </p>
               <a
-                href={buildWhatsAppUrl('putra', 'jadwal kunjungan kampus (visit campus) Al-Maahira')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chooserLink('fasilitas', 'jadwal kunjungan kampus (visit campus) Al-Maahira')}
                 className="pill-btn pill-btn--dark"
                 id="facilities-cta-visit"
               >
@@ -51,6 +51,7 @@ export function FacilitiesAndPrograms() {
                     src={item.image}
                     alt={item.name}
                     className="facility-card__img"
+                    loading="lazy"
                     decoding="async"
                   />
                   <span className="facility-card__stat">{item.stat}</span>
@@ -79,9 +80,7 @@ export function FacilitiesAndPrograms() {
                 langsung melalui Admin PPDB Putra &amp; Putri.
               </p>
               <a
-                href={buildWhatsAppUrl('putri', 'rincian biaya resmi PPDB TA 2026/2027 & 2027/2028')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chooserLink('jenjang', 'rincian biaya resmi PPDB')}
                 className="pill-btn pill-btn--dark"
                 id="programs-cta-biaya"
               >
@@ -129,9 +128,9 @@ export function FacilitiesAndPrograms() {
                 </div>
 
                 <a
-                  href={buildWhatsAppUrl(tier.ctaChannel, `program ${tier.name}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(tier.ctaChannel === 'mahadaly'
+                    ? waLinkProps('mahadaly', 'jenjang', `program ${tier.name}`)
+                    : chooserLink('jenjang', `program ${tier.name}`))}
                   className={`pill-btn tier-card__cta ${
                     tier.featured ? 'pill-btn--white' : 'pill-btn--dark'
                   }`}

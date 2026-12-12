@@ -1,3 +1,4 @@
+import { useChooserLink } from './ContactChooser';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import {
@@ -5,9 +6,10 @@ import {
   ALUMNI_BATCHES,
   OVERSEAS_PROGRAMS,
 } from '../data/almaahiraData';
-import { buildWhatsAppUrl } from '../utils/salesContact';
+
 
 export function OverseasAndAchievements() {
+  const chooserLink = useChooserLink();
   return (
     <>
       {/* (05) OUTING & OVERSEAS — 3-COLUMN LANDSCAPE CARDS */}
@@ -24,9 +26,7 @@ export function OverseasAndAchievements() {
                 overseas internasional, umroh, serta kunjungan langsung ke universitas ternama.
               </p>
               <a
-                href={buildWhatsAppUrl('putri', 'Program Overseas & Learning Visit Al-Maahira')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chooserLink('overseas', 'Program Overseas & Learning Visit Al-Maahira')}
                 className="pill-btn pill-btn--dark"
               >
                 <span>Tanya Program Overseas</span>
@@ -53,6 +53,7 @@ export function OverseasAndAchievements() {
                     src={item.image}
                     alt={item.title}
                     className="overseas-card__img"
+                    loading="lazy"
                     decoding="async"
                   />
                 </div>
@@ -99,6 +100,7 @@ export function OverseasAndAchievements() {
                       src={card.image}
                       alt={card.caption}
                       className="polaroid-card__img"
+                      loading="lazy"
                       decoding="async"
                     />
                     <span className="polaroid-card__metric">{card.metric}</span>
@@ -144,9 +146,7 @@ export function OverseasAndAchievements() {
                 menembus Perguruan Tinggi Negeri dan kampus luar negeri ternama.
               </p>
               <a
-                href={buildWhatsAppUrl('putra', 'profil alumni dan program sukses PTN/PTLN SMA Al-Maahira')}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...chooserLink('alumni', 'profil alumni dan program sukses PTN/PTLN SMA Al-Maahira')}
                 className="pill-btn pill-btn--dark"
               >
                 <span>Konsultasi Program SMA</span>
