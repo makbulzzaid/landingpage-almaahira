@@ -5,10 +5,11 @@ import { waLinkProps } from '../utils/salesContact';
 import { useChooserLink } from './ContactChooser';
 
 const NAV_ITEMS = [
-  { label: 'Kurikulum', href: '#kurikulum' },
-  { label: 'Asrama', href: '#asrama' },
-  { label: 'Jenjang', href: '#jenjang' },
+  { label: 'Kenapa', href: '#kenapa' },
   { label: 'Prestasi', href: '#prestasi' },
+  { label: 'Kurikulum', href: '#kurikulum' },
+  { label: 'Jenjang', href: '#jenjang' },
+  { label: 'Asrama', href: '#asrama' },
   { label: 'Cara Daftar', href: '#daftar' },
   { label: 'FAQ', href: '#faq' },
 ];

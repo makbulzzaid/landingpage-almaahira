@@ -2034,3 +2034,455 @@ button {
     padding: 24px 20px max(24px, env(safe-area-inset-bottom));
   }
 }
+
+/* =========================================
+   TRUST BAR (ALUMNI UNIVERSITIES STRIP)
+   ========================================= */
+.trust-bar {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 20px 0;
+  overflow: hidden;
+}
+
+.trust-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.trust-bar__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.trust-bar__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border-dark-strong);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.trust-bar__sub {
+  font-size: 13px;
+  color: var(--ink-muted-dark);
+  white-space: nowrap;
+}
+
+.trust-bar__marquee {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.trust-bar__track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.trust-bar__uni {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+/* =========================================
+   (01) KENAPA ORANG TUA MEMILIH AL-MAAHIRA
+   ========================================= */
+.why-section {
+  background-color: var(--bg-white);
+  color: var(--ink-dark);
+  padding: clamp(88px, 10vw, 140px) 0;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: clamp(40px, 5vw, 60px);
+}
+
+.why-card {
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.why-card__tag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-dark);
+}
+
+.why-card__concern {
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.why-card__solution {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-muted-light);
+  flex: 1;
+}
+
+.why-card__proof {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+/* =========================================
+   CAMPUS GOOGLE MAPS CARD (INSIDE FACILITIES)
+   ========================================= */
+.campus-map-card {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 28px;
+  align-items: stretch;
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card-lg);
+  padding: 28px;
+}
+
+.campus-map-card__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.campus-map-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.campus-map-card__title {
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.campus-map-card__address {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-muted-light);
+}
+
+.campus-map-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.campus-map-card__frame {
+  border-radius: var(--radius-card-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  min-height: 280px;
+  background-color: #e5e5e5;
+}
+
+.campus-map-card__frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
+  display: block;
+}
+
+/* =========================================
+   FOOTER ACTIONS + SALES TOOLKIT MODAL
+   ========================================= */
+.footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sales-banner--interactive {
+  cursor: pointer;
+  border: 1px solid var(--border-dark-strong);
+  font-family: inherit;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.sales-banner--interactive:hover {
+  transform: translateY(-2px);
+}
+
+.toolkit__panel {
+  max-width: 580px;
+}
+
+.toolkit__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 4px;
+  background-color: var(--bg-stone);
+  border-radius: var(--radius-pill);
+}
+
+.toolkit__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted-light);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.toolkit__tab--active {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-white);
+}
+
+.toolkit__qr-view {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.toolkit__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.toolkit__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted-light);
+}
+
+.toolkit__field input {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-stone);
+  color: var(--ink-dark);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.toolkit__field input:focus {
+  border-color: var(--bg-obsidian);
+  background-color: var(--bg-white);
+}
+
+.toolkit__preview {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 16px;
+  border-radius: var(--radius-card-md);
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border-light);
+}
+
+.toolkit__qr-img {
+  width: 168px;
+  height: 168px;
+  border-radius: 12px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  display: block;
+}
+
+.toolkit__preview-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toolkit__url {
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--ink-dark);
+  background-color: var(--bg-white);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toolkit__hint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted-light);
+}
+
+.toolkit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolkit__pitch-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.toolkit__jump {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-stone);
+  color: var(--ink-dark);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.toolkit__jump:hover {
+  background-color: var(--bg-obsidian);
+  border-color: var(--bg-obsidian);
+  color: var(--ink-white);
+}
+
+.toolkit__jump-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.toolkit__jump-hint {
+  font-size: 11.5px;
+  color: var(--ink-muted-light);
+}
+
+.toolkit__jump:hover .toolkit__jump-hint {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 960px) {
+  .trust-bar__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .trust-bar__marquee {
+    width: 100%;
+  }
+
+  .why-grid,
+  .campus-map-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .trust-bar__sub {
+    display: none;
+  }
+
+  .toolkit__fields,
+  .toolkit__preview {
+    grid-template-columns: 1fr;
+  }
+
+  .toolkit__qr-img {
+    margin: 0 auto;
+  }
+
+  .toolkit__pitch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Lighter Polaroid layout on mobile for smooth scrolling */
+  .achievements-backdrop {
+    position: relative;
+    top: auto;
+    height: auto;
+    padding: 0 var(--container-pad) 32px;
+  }
+
+  .polaroid-stream {
+    margin-top: 0;
+  }
+
+  .polaroid-card {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust-bar__track {
+    animation: none;
+  }
+}

@@ -22,7 +22,7 @@ export function Faq() {
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="eyebrow eyebrow--light">(09) FAQ ORANG TUA</p>
+            <p className="eyebrow eyebrow--light">(10) FAQ ORANG TUA</p>
             <h2 className="section-heading">Pertanyaan yang paling sering ditanyakan.</h2>
           </div>
           <div className="section-header__right">

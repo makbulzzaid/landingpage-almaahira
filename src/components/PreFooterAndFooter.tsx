@@ -1,13 +1,20 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, QrCode, Share2 } from 'lucide-react';
 import { SCHOOL_CONTACTS } from '../data/almaahiraData';
 import { CAMPUS_IMAGES } from '../assets/images';
 import { getSalesOverride, waLinkProps } from '../utils/salesContact';
+import { track } from '../utils/analytics';
 import { useChooserLink } from './ContactChooser';
+import { buildShareWhatsAppUrl, useSalesToolkit } from './SalesToolkit';
 
 export function PreFooterAndFooter() {
   const chooserLink = useChooserLink();
+  const { openToolkit } = useSalesToolkit();
   const sales = getSalesOverride();
+  const currentUrl =
+    typeof window !== 'undefined'
+      ? window.location.href
+      : 'https://makbulzzaid.github.io/landingpage-almaahira/';
 
   return (
     <>
@@ -79,13 +86,35 @@ export function PreFooterAndFooter() {
                 International Islamic Boarding School di bawah naungan Yayasan Pendidikan Tazkiyatun
                 Nafsi Malang. SMP &amp; SMA Akreditasi A, asrama terpisah Putra &amp; Putri.
               </p>
-              <a
-                {...chooserLink('footer')}
-                className="pill-btn pill-btn--white pill-btn--sm"
-              >
-                <span>Konsultasi WhatsApp</span>
-                <ArrowUpRight size={14} />
-              </a>
+              <div className="footer__actions">
+                <a
+                  {...chooserLink('footer')}
+                  className="pill-btn pill-btn--white pill-btn--sm"
+                >
+                  <span>Konsultasi WhatsApp</span>
+                  <ArrowUpRight size={14} />
+                </a>
+                <a
+                  href={buildShareWhatsAppUrl(currentUrl, sales.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill-btn pill-btn--outline-dark pill-btn--sm"
+                  onClick={() => track('share_wa', { source: 'footer' })}
+                  id="footer-share-wa"
+                >
+                  <Share2 size={14} />
+                  <span>Bagikan ke WA</span>
+                </a>
+                <button
+                  type="button"
+                  className="pill-btn pill-btn--outline-dark pill-btn--sm"
+                  onClick={() => openToolkit('qr')}
+                  id="footer-open-toolkit"
+                >
+                  <QrCode size={14} />
+                  <span>Toolkit Sales (QR)</span>
+                </button>
+              </div>
             </div>
 
             <div>

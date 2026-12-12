@@ -32,7 +32,7 @@ export function BoardingSchedule() {
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="eyebrow eyebrow--dark">(02) KEHIDUPAN ASRAMA &amp; EKSKUL</p>
+            <p className="eyebrow eyebrow--dark">(06) KEHIDUPAN ASRAMA &amp; EKSKUL</p>
             <h2 className="section-heading">Ritme terstruktur, tumbuh bahagia.</h2>
           </div>
           <div className="section-header__right">

@@ -12,7 +12,7 @@ export function RegistrationSteps() {
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="eyebrow eyebrow--light">(08) CARA MENDAFTAR</p>
+            <p className="eyebrow eyebrow--light">(09) CARA MENDAFTAR</p>
             <h2 className="section-heading">Empat langkah menuju asrama Al-Maahira.</h2>
           </div>
           <div className="section-header__right">

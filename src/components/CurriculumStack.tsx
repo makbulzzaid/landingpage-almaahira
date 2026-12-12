@@ -21,7 +21,7 @@ export function CurriculumStack() {
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="eyebrow">(01) KURIKULUM &amp; PILAR PENDIDIKAN</p>
+            <p className="eyebrow">(04) KURIKULUM &amp; PILAR PENDIDIKAN</p>
             <h2 className="section-heading">Lima fondasi tumbuh utuh.</h2>
           </div>
           <div className="section-header__right">

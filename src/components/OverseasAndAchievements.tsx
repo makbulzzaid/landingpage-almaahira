@@ -7,71 +7,16 @@ import {
   OVERSEAS_PROGRAMS,
 } from '../data/almaahiraData';
 
-
-export function OverseasAndAchievements() {
+export function AchievementsAndAlumni() {
   const chooserLink = useChooserLink();
+
   return (
     <>
-      {/* (05) OUTING & OVERSEAS — 3-COLUMN LANDSCAPE CARDS */}
-      <section id="overseas" className="overseas-section">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <p className="eyebrow">(05) OUTING &amp; OVERSEAS PROGRAM</p>
-              <h2 className="section-heading">Belajar melampaui ruang kelas.</h2>
-            </div>
-            <div className="section-header__right">
-              <p className="section-lead">
-                Santri diajak membuka cakrawala global dan persiapan studi lanjut melalui program
-                overseas internasional, umroh, serta kunjungan langsung ke universitas ternama.
-              </p>
-              <a
-                {...chooserLink('overseas', 'Program Overseas & Learning Visit Al-Maahira')}
-                className="pill-btn pill-btn--dark"
-              >
-                <span>Tanya Program Overseas</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="overseas-grid">
-            {OVERSEAS_PROGRAMS.map((item, idx) => (
-              <motion.article
-                key={item.id}
-                className="overseas-card"
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{
-                  duration: 0.6,
-                  delay: idx * 0.09,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                <div className="overseas-card__media">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="overseas-card__img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <span className="overseas-card__date">{item.dateLabel}</span>
-                <h3 className="overseas-card__title">{item.title}</h3>
-                <p className="overseas-card__loc">{item.location}</p>
-                <p className="overseas-card__desc">{item.description}</p>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* (06) PRESTASI NYATA — STICKY GIANT BACKDROP + POLAROID PARALLAX COLLAGE */}
+      {/* (02) PRESTASI NYATA — STICKY GIANT BACKDROP + POLAROID PARALLAX COLLAGE */}
       <section id="prestasi" className="achievements-section">
         <div className="achievements-stage">
           <div className="achievements-backdrop">
-            <p className="eyebrow">(06) PRESTASI NYATA</p>
+            <p className="eyebrow">(02) PRESTASI NYATA</p>
             <h2 className="achievements-backdrop__title">
               Dari Malang ke panggung dunia.
             </h2>
@@ -132,12 +77,12 @@ export function OverseasAndAchievements() {
         </div>
       </section>
 
-      {/* (07) JEJAK ALUMNI PTN & PTLN — 3-COLUMN OUTCOME CARDS */}
+      {/* (03) JEJAK ALUMNI PTN & PTLN — 3-COLUMN OUTCOME CARDS */}
       <section id="alumni" className="alumni-section">
         <div className="container">
           <div className="section-header">
             <div>
-              <p className="eyebrow">(07) JEJAK ALUMNI PTN &amp; PTLN</p>
+              <p className="eyebrow">(03) JEJAK ALUMNI PTN &amp; PTLN</p>
               <h2 className="section-heading">Bukti nyata tiap angkatan.</h2>
             </div>
             <div className="section-header__right">
@@ -187,5 +132,65 @@ export function OverseasAndAchievements() {
         </div>
       </section>
     </>
+  );
+}
+
+export function OverseasSection() {
+  const chooserLink = useChooserLink();
+
+  return (
+    <section id="overseas" className="overseas-section">
+      <div className="container">
+        <div className="section-header">
+          <div>
+            <p className="eyebrow">(08) OUTING &amp; OVERSEAS PROGRAM</p>
+            <h2 className="section-heading">Belajar melampaui ruang kelas.</h2>
+          </div>
+          <div className="section-header__right">
+            <p className="section-lead">
+              Santri diajak membuka cakrawala global dan persiapan studi lanjut melalui program
+              overseas internasional, umroh, serta kunjungan langsung ke universitas ternama.
+            </p>
+            <a
+              {...chooserLink('overseas', 'Program Overseas & Learning Visit Al-Maahira')}
+              className="pill-btn pill-btn--dark"
+            >
+              <span>Tanya Program Overseas</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="overseas-grid">
+          {OVERSEAS_PROGRAMS.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              className="overseas-card"
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{
+                duration: 0.6,
+                delay: idx * 0.09,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <div className="overseas-card__media">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="overseas-card__img"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span className="overseas-card__date">{item.dateLabel}</span>
+              <h3 className="overseas-card__title">{item.title}</h3>
+              <p className="overseas-card__loc">{item.location}</p>
+              <p className="overseas-card__desc">{item.description}</p>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

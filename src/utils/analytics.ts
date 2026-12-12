@@ -1,4 +1,4 @@
-/* Lightweight analytics layer.
+/* Lightweight analytics layer with automatic UTM attribution.
  * Trackers only load when their IDs are provided at build time
  * (GitHub repo Variables → VITE_GA4_ID, VITE_META_PIXEL_ID, VITE_CLARITY_ID).
  * Without IDs, events still go to window.dataLayer (useful for GTM later). */
@@ -9,7 +9,13 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: ((...args: unknown[]) => void) & { callMethod?: unknown; queue?: unknown[]; loaded?: boolean; version?: string; push?: unknown };
+    fbq?: ((...args: unknown[]) => void) & {
+      callMethod?: unknown;
+      queue?: unknown[];
+      loaded?: boolean;
+      version?: string;
+      push?: unknown;
+    };
     _fbq?: unknown;
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] };
   }
@@ -19,7 +25,31 @@ const GA4_ID = import.meta.env.VITE_GA4_ID as string | undefined;
 const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
 const CLARITY_ID = import.meta.env.VITE_CLARITY_ID as string | undefined;
 
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
+
 let initialized = false;
+let cachedUtm: Record<string, string> = {};
+
+function captureUtm() {
+  if (typeof window === 'undefined') return;
+  const params = new URLSearchParams(window.location.search);
+  const found: Record<string, string> = {};
+  for (const key of UTM_KEYS) {
+    const v = params.get(key)?.trim();
+    if (v) found[key] = v;
+  }
+  try {
+    if (Object.keys(found).length > 0) {
+      sessionStorage.setItem('almaahira_utm', JSON.stringify(found));
+      cachedUtm = found;
+    } else {
+      const saved = sessionStorage.getItem('almaahira_utm');
+      if (saved) cachedUtm = JSON.parse(saved) as Record<string, string>;
+    }
+  } catch {
+    cachedUtm = found;
+  }
+}
 
 function loadScript(src: string) {
   const s = document.createElement('script');
@@ -31,6 +61,7 @@ function loadScript(src: string) {
 export function initAnalytics() {
   if (initialized || typeof window === 'undefined') return;
   initialized = true;
+  captureUtm();
   window.dataLayer = window.dataLayer || [];
 
   if (GA4_ID) {
@@ -84,12 +115,13 @@ export function initAnalytics() {
 
 export function track(event: string, params: Params = {}) {
   if (typeof window === 'undefined') return;
+  const payload = { ...cachedUtm, ...params };
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...params });
-  window.gtag?.('event', event, params);
+  window.dataLayer.push({ event, ...payload });
+  window.gtag?.('event', event, payload);
   if (window.fbq) {
-    if (event === 'wa_click') window.fbq('track', 'Contact', params);
-    else if (event === 'daftar_click') window.fbq('track', 'Lead', params);
-    else window.fbq('trackCustom', event, params);
+    if (event === 'wa_click') window.fbq('track', 'Contact', payload);
+    else if (event === 'daftar_click') window.fbq('track', 'Lead', payload);
+    else window.fbq('trackCustom', event, payload);
   }
 }

@@ -682,3 +682,60 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Tidak. Al-Maahira IIBS Malang berdiri di bawah Yayasan Pendidikan Tazkiyatun Nafsi Malang, tidak berafiliasi dengan ormas tertentu, dan menyelenggarakan pendidikan berlandaskan Al-Qur’an dan As-Sunnah dengan pendekatan Friendly Education.',
   },
 ];
+
+export const ALUMNI_UNIVERSITIES = [
+  'Monash University',
+  'Kyoto University',
+  'Tokyo Int’l University',
+  'Curtin University',
+  'Universitas Gadjah Mada',
+  'ITS Surabaya',
+  'Universitas Brawijaya',
+  'Universitas Airlangga',
+  'Universitas Diponegoro',
+  'UNESA',
+  'UIN Malang',
+];
+
+export interface ParentConcern {
+  id: string;
+  tag: string;
+  concern: string;
+  solution: string;
+  proof: string;
+}
+
+export const PARENT_CONCERNS: ParentConcern[] = [
+  {
+    id: 'gadget',
+    tag: 'Fokus & Pergaulan',
+    concern: 'Khawatir anak kecanduan gadget & terpapar pergaulan kurang sehat?',
+    solution:
+      'Santri tidak membawa HP pribadi. Aktivitas terstruktur 03.00–22.00 di lingkungan asrama terpisah Putra & Putri dengan pendampingan pengasuh.',
+    proof: 'Komunikasi terjadwal 1×/pekan tiap Ahad via HP musyrifah',
+  },
+  {
+    id: 'seimbang',
+    tag: 'Agama & Akademik',
+    concern: 'Ingin anak hafal Al-Qur’an tanpa tertinggal peluang kampus terbaik?',
+    solution:
+      'Empat pilar kurikulum berjalan seimbang: Akademik Nasional, Diniyah, Tahfidz bersanad, dan Bahasa Inggris & Arab.',
+    proof: '86,16% alumni Angkatan 3 lolos PTN & PTLN · 80% eligible lolos SNBP 2026',
+  },
+  {
+    id: 'adaptasi',
+    tag: 'Kenyamanan Asrama',
+    concern: 'Takut anak kangen rumah, sakit, atau kaget dengan bahasa asing?',
+    solution:
+      'Pendekatan Friendly Education: semester 1 masih didampingi Bahasa Indonesia, makan teratur 3×/hari, fasilitas medis AMC + perawatan gigi, dan kunjungan bulanan.',
+    proof: 'Kunjungan orang tua 1×/bulan · laundry seragam termasuk SPP',
+  },
+  {
+    id: 'akses',
+    tag: 'Luar Kota & Seleksi',
+    concern: 'Berdomisili di luar Malang atau luar Jawa — apakah prosesnya rumit?',
+    solution:
+      'Tes masuk tersedia secara online maupun offline di kampus. Lokasi kampus strategis di Karangploso (~8 menit dari Exit Tol Singosari/Karanglo).',
+    proof: 'Santri berasal dari Jawa Timur hingga Papua & Johor, Malaysia',
+  },
+];
