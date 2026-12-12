@@ -1,5 +1,5 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, BadgeCheck, BookOpen, Menu, MessageCircle, Star, X } from 'lucide-react';
 import { CAMPUS_IMAGES } from '../assets/images';
 import {
@@ -11,7 +11,7 @@ import {
 } from '../data/almaahiraData';
 import { useChooserLink } from '../components/ContactChooser';
 import { daftarLinkProps } from '../utils/salesContact';
-import { Eyebrow, Reveal } from './ui';
+import { Eyebrow, Reveal, SPRING, Words } from './ui';
 import { CountText, CountUp } from './CountUp';
 
 /**
@@ -42,9 +42,9 @@ function FloatCard({
     <motion.div
       className={`${className}${melayang ? ' is-floating' : ''}`}
       style={gaya}
-      initial={{ opacity: 0, x: from }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ delay, duration: 0.6 }}
+      initial={{ opacity: 0, x: from, scale: 0.8, filter: 'blur(10px)' }}
+      animate={{ opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' }}
+      transition={{ ...SPRING, delay: delay + 0.35 }}
     >
       {children(() => setMelayang(true))}
     </motion.div>
@@ -279,8 +279,17 @@ export function Nav() {
   );
 }
 
+const H1_A = 'Hafal Al-Qur’an, fasih Inggris & Arab,';
+const H1_B = 'siap menembus';
+const H1_C = 'kampus terbaik.';
+
 export function Hero() {
   const chooserLink = useChooserLink();
+  // parallax foto hero: saat digulir, foto bergeser turun & sedikit membesar (gaya Payflux)
+  const visual = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: visual, offset: ['start start', 'end start'] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   return (
     <section id="top" className="v-hero">
       <div className="v-container v-hero__grid">
@@ -290,11 +299,15 @@ export function Hero() {
               <BadgeCheck size={14} /> SMP &amp; SMA Akreditasi A · Putra &amp; Putri
             </span>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="v-h1">
-              Hafal Al-Qur’an, fasih Inggris &amp; Arab, <span className="v-mark">siap menembus</span> kampus terbaik.
-            </h1>
-          </Reveal>
+          <h1 className="v-h1" aria-label="Hafal Al-Qur’an, fasih Inggris & Arab, siap menembus kampus terbaik.">
+            <span aria-hidden="true">
+              <Words mode="load" text={H1_A} delay={0.25} />{' '}
+              <span className="v-mark">
+                <Words mode="load" text={H1_B} delay={0.25 + Words.count(H1_A) * 0.045} />
+              </span>{' '}
+              <Words mode="load" text={H1_C} delay={0.25 + (Words.count(H1_A) + Words.count(H1_B)) * 0.045} />
+            </span>
+          </h1>
           <Reveal delay={0.1}>
             <p className="v-hero__sub">
               Al-Maahira International Islamic Boarding School Malang — pesantren modern berasrama dengan pendekatan
@@ -331,15 +344,26 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="v-hero__visual">
+        <motion.div
+          ref={visual}
+          className="v-hero__visual"
+          initial={{ opacity: 0, y: 140, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ ...SPRING, duration: 1.2, delay: 0.35 }}
+        >
           <div className="v-hero__img">
-            <img src={CAMPUS_IMAGES.heroCampus} alt="Kampus Al-Maahira IIBS Malang di Karangploso" fetchPriority="high" />
+            <motion.img
+              style={{ y: imgY, scale: imgScale }}
+              src={CAMPUS_IMAGES.heroCampus}
+              alt="Kampus Al-Maahira IIBS Malang di Karangploso"
+              fetchPriority="high"
+            />
           </div>
           <FloatCard className="v-float v-float--a" from={-20} delay={0.6} bob={{ y: -12, rotate: -1.2, duration: 4.2 }}>
             {(selesai) => (
               <>
                 <span className="v-float__big">
-                  <CountUp to={86.16} decimals={2} delay={0.7} onDone={selesai} />%
+                  <CountUp to={86.16} decimals={2} delay={1.1} onDone={selesai} />%
                 </span>
                 <span className="v-float__small">Alumni angkatan 3 lolos PTN &amp; PTLN</span>
               </>
@@ -353,7 +377,7 @@ export function Hero() {
                 </span>
                 <span>
                   <span className="v-float__big v-float__big--sm">
-                    <CountUp to={5} duration={1.2} delay={0.85} />–<CountUp to={30} delay={0.85} onDone={selesai} />
+                    <CountUp to={5} duration={1.2} delay={1.25} />–<CountUp to={30} delay={1.25} onDone={selesai} />
                     <span className="v-float__unit"> Juz</span>
                   </span>
                   <span className="v-float__small">Target tahfidz berjenjang</span>
@@ -361,7 +385,7 @@ export function Hero() {
               </>
             )}
           </FloatCard>
-        </Reveal>
+        </motion.div>
       </div>
     </section>
   );

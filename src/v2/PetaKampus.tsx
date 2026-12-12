@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { CountUp } from './CountUp';
+import { LOGO_KAMPUS, logoKampusUrl } from './kampusLogo';
 import {
   ASIA_ASAL,
   ASIA_TITIK_INDONESIA,
@@ -14,22 +15,9 @@ import {
   PETA_JAWA,
 } from '../data/petaKampus';
 
-/** Berkas logo di public/kampus/. Kampus tanpa berkas memakai lencana inisial. */
-const LOGO: Record<string, string> = {
-  'Kyoto University': 'kyoto.png',
-  'Tokyo Int’l Univ.': 'tiu.png',
-  'Curtin University': 'curtin.png',
-  'Monash University': 'monash.png',
-  UB: 'ub.png',
-  UM: 'um.png',
-  'UIN Malang': 'uin.png',
-  UNESA: 'unesa.png',
-  ITS: 'its.png',
-  UNAIR: 'unair.png',
-  UNDIP: 'undip.png',
-  UGM: 'ugm.png',
-};
-const logoUrl = (nama: string) => (LOGO[nama] ? `${import.meta.env.BASE_URL}kampus/${LOGO[nama]}` : null);
+/** Kampus tanpa berkas logo memakai lencana inisial. */
+const LOGO = LOGO_KAMPUS;
+const logoUrl = logoKampusUrl;
 const INISIAL: Record<string, string> = {
   'Kyoto University': 'KU',
   'Tokyo Int’l Univ.': 'TIU',

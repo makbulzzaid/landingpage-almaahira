@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowUpRight, CalendarDays, Check, Radio } from 'lucide-react';
 import {
   BOARDING_RULES,
@@ -12,14 +12,139 @@ import {
   PPDB_CALENDAR,
 } from '../data/almaahiraData';
 import { useChooserLink } from '../components/ContactChooser';
-import { Reveal, SectionHead } from './ui';
+import { Reveal, SectionHead, SPRING } from './ui';
+import { CAMPUS_IMAGES } from '../assets/images';
+
+const WHY_IMAGES: Record<string, { src: string; alt: string }> = {
+  gadget: { src: CAMPUS_IMAGES.languageLibrary, alt: 'Santri belajar di perpustakaan bahasa' },
+  seimbang: { src: CAMPUS_IMAGES.tahfidzHall, alt: 'Halaqah tahfidz Al-Qur’an' },
+  adaptasi: { src: CAMPUS_IMAGES.dormSuite, alt: 'Kamar asrama santri' },
+  akses: { src: CAMPUS_IMAGES.heroCampus, alt: 'Kampus Al-Maahira di Karangploso, Malang' },
+};
+
+function useLayarLebar(min = 1000) {
+  const [lebar, setLebar] = useState(() => typeof window !== 'undefined' && window.matchMedia(`(min-width: ${min}px)`).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(`(min-width: ${min}px)`);
+    const ubah = () => setLebar(mq.matches);
+    mq.addEventListener('change', ubah);
+    return () => mq.removeEventListener('change', ubah);
+  }, [min]);
+  return lebar;
+}
+
+/** Satu baris daftar di kiri: garis progres terisi mengikuti scroll (gaya "App overview" Payflux). */
+function WhyTab({
+  c,
+  i,
+  n,
+  progress,
+  aktif,
+  onPilih,
+}: {
+  c: (typeof PARENT_CONCERNS)[number];
+  i: number;
+  n: number;
+  progress: MotionValue<number>;
+  aktif: boolean;
+  onPilih: () => void;
+}) {
+  const isi = useTransform(progress, [i / n, (i + 1) / n], [0, 1]);
+  return (
+    <li className={`v-whyx__tab ${aktif ? 'is-active' : ''}`}>
+      <button type="button" onClick={onPilih} aria-current={aktif}>
+        <span className="v-whyx__tag">{c.tag}</span>
+        <span className="v-whyx__q">{c.concern}</span>
+      </button>
+      <AnimatePresence initial={false}>
+        {aktif && (
+          <motion.div
+            className="v-whyx__a"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p>{c.solution}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <span className="v-whyx__bar" aria-hidden="true">
+        <motion.span style={{ scaleX: isi }} />
+      </span>
+    </li>
+  );
+}
+
+function WhySticky() {
+  const wadah = useRef<HTMLDivElement>(null);
+  const n = PARENT_CONCERNS.length;
+  const { scrollYProgress } = useScroll({ target: wadah, offset: ['start start', 'end end'] });
+  const [aktif, setAktif] = useState(0);
+  useMotionValueEvent(scrollYProgress, 'change', (p) => setAktif(Math.min(n - 1, Math.max(0, Math.floor(p * n)))));
+  const c = PARENT_CONCERNS[aktif];
+  const img = WHY_IMAGES[c.id] ?? WHY_IMAGES.akses;
+
+  const pilih = (i: number) => {
+    const el = wadah.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const jarak = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (jarak * (i + 0.5)) / n, behavior: 'smooth' });
+  };
+
+  return (
+    <div ref={wadah} className="v-whyx" style={{ height: `${100 + n * 70}vh` }}>
+      <div className="v-whyx__sticky">
+        <div className="v-whyx__left">
+          <ul className="v-whyx__tabs">
+            {PARENT_CONCERNS.map((k, i) => (
+              <WhyTab key={k.id} c={k} i={i} n={n} progress={scrollYProgress} aktif={i === aktif} onPilih={() => pilih(i)} />
+            ))}
+          </ul>
+        </div>
+        <div className="v-whyx__visual">
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={img.src}
+              src={img.src}
+              alt={img.alt}
+              initial={{ opacity: 0, scale: 1.08, filter: 'blur(12px)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </AnimatePresence>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={c.id}
+              className="v-whyx__proof"
+              initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ ...SPRING, duration: 0.7 }}
+            >
+              <span className="v-whyx__num">
+                {String(aktif + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+              </span>
+              <p>
+                <Check size={14} /> {c.proof}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function WhyParents() {
   const chooserLink = useChooserLink();
+  const lebar = useLayarLebar();
   return (
     <section id="kenapa" className="v-section">
-      <div className="v-container v-why">
-        <div className="v-why__intro">
+      <div className="v-container">
+        <div className="v-whyx__head">
           <SectionHead
             align="left"
             eyebrow="Kenapa orang tua memilih kami"
@@ -32,23 +157,32 @@ export function WhyParents() {
             </a>
           </Reveal>
         </div>
-        <ul className="v-why__list">
-          {PARENT_CONCERNS.map((c, i) => (
-            <Reveal as="li" key={c.id} delay={i * 0.06} className="v-why__item">
-              <span className="v-chip">{c.tag}</span>
-              <h3>{c.concern}</h3>
-              <p>{c.solution}</p>
-              <p className="v-why__proof">
-                <Check size={14} /> {c.proof}
-              </p>
-            </Reveal>
-          ))}
-        </ul>
+        {lebar ? (
+          <WhySticky />
+        ) : (
+          <ul className="v-why__list">
+            {PARENT_CONCERNS.map((c, i) => {
+              const img = WHY_IMAGES[c.id] ?? WHY_IMAGES.akses;
+              return (
+                <Reveal as="li" key={c.id} delay={i * 0.06} className="v-why__item">
+                  <div className="v-why__img">
+                    <img src={img.src} alt={img.alt} loading="lazy" />
+                  </div>
+                  <span className="v-chip">{c.tag}</span>
+                  <h3>{c.concern}</h3>
+                  <p>{c.solution}</p>
+                  <p className="v-why__proof">
+                    <Check size={14} /> {c.proof}
+                  </p>
+                </Reveal>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </section>
   );
 }
-
 export function Curriculum() {
   return (
     <section id="kurikulum" className="v-section v-section--tint">
@@ -96,6 +230,8 @@ export function Curriculum() {
 
 export function PpdbCalendar() {
   const chooserLink = useChooserLink();
+  const tl = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: tl, offset: ['start 85%', 'end 60%'] });
   return (
     <section id="kalender" className="v-section">
       <div className="v-container">
@@ -104,9 +240,10 @@ export function PpdbCalendar() {
           title="Daftar lebih awal, kursi lebih aman."
           lead="Al-Maahira memakai sistem Indent / Rolling. Jadwal tes dan tanggal gelombang terbaru disampaikan langsung oleh Admin PPDB."
         />
-        <ol className="v-timeline">
+        <ol className="v-timeline" ref={tl}>
+          <motion.span className="v-timeline__line" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
           {PPDB_CALENDAR.map((c, i) => (
-            <Reveal as="li" key={c.id} delay={i * 0.07} className="v-timeline__item">
+            <Reveal as="li" key={c.id} delay={i * 0.12} className="v-timeline__item">
               <span className="v-timeline__step">{String(i + 1).padStart(2, '0')}</span>
               <span className="v-timeline__label">{c.label}</span>
               <h3 className="v-h4">{c.title}</h3>

@@ -9,9 +9,10 @@ import {
   STUDENT_COMPOSITION,
   STUDENT_DISTRIBUTION,
 } from '../data/almaahiraData';
-import { Reveal, SectionHead } from './ui';
+import { Reveal, SectionHead, Words } from './ui';
 import { PetaSebaran } from './PetaSebaran';
 import { PetaKampus } from './PetaKampus';
+import { OrbitKampus } from './OrbitKampus';
 import { CountText, CountUp } from './CountUp';
 
 export function Overseas() {
@@ -48,8 +49,28 @@ export function Overseas() {
   );
 }
 
+function AchCard({ a, hidden }: { a: (typeof ACHIEVEMENTS_POLAROIDS)[number]; hidden: boolean }) {
+  return (
+    <article className="v-ach" aria-hidden={hidden}>
+      <div className="v-ach__top">
+        <span className="v-ach__icon">
+          <Trophy size={16} />
+        </span>
+        <span className="v-ach__year">{a.year}</span>
+      </div>
+      <p className="v-ach__metric">
+        <CountText text={a.metric} />
+      </p>
+      <h3 className="v-ach__title">{a.caption}</h3>
+      <p className="v-ach__detail">{a.detail}</p>
+    </article>
+  );
+}
+
 export function Achievements() {
-  const loop = [...ACHIEVEMENTS_POLAROIDS, ...ACHIEVEMENTS_POLAROIDS];
+  // dua baris berjalan berlawanan arah (seperti testimoni Payflux); tiap baris diulang 4× agar mulus
+  const tengah = Math.ceil(ACHIEVEMENTS_POLAROIDS.length / 2);
+  const baris = [ACHIEVEMENTS_POLAROIDS.slice(0, tengah), ACHIEVEMENTS_POLAROIDS.slice(tengah)];
   return (
     <section id="prestasi" className="v-section v-section--dark">
       <div className="v-container">
@@ -58,33 +79,27 @@ export function Achievements() {
           eyebrow="Prestasi Akademik & Non-Akademik"
           title={
             <>
-              Dari olimpiade nasional hingga panggung <span className="v-mark v-mark--gold">57 negara</span>.
+              <Words text="Dari olimpiade nasional hingga panggung" delay={0.08} />{' '}
+              <span className="v-mark v-mark--gold">
+                <Words text="57 negara." delay={0.08 + 5 * 0.045} />
+              </span>
             </>
           }
           lead="Rekam jejak prestasi santri yang terverifikasi dari publikasi resmi Al-Maahira."
         />
       </div>
-      <div className="v-marquee" aria-label="Daftar prestasi">
-        <div className="v-marquee__track">
-          {loop.map((a, i) => (
-            <article key={`${a.id}-${i}`} className="v-ach" aria-hidden={i >= ACHIEVEMENTS_POLAROIDS.length}>
-              <div className="v-ach__top">
-                <span className="v-ach__icon">
-                  <Trophy size={16} />
-                </span>
-                <span className="v-ach__year">{a.year}</span>
-              </div>
-              <p className="v-ach__metric"><CountText text={a.metric} /></p>
-              <h3 className="v-ach__title">{a.caption}</h3>
-              <p className="v-ach__detail">{a.detail}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+      <Reveal className="v-marquee-rows" y={60}>
+        {baris.map((row, r) => (
+          <div key={r} className={`v-marquee ${r === 1 ? 'v-marquee--rev' : ''}`} aria-label={r === 0 ? 'Daftar prestasi' : undefined}>
+            <div className="v-marquee__track">
+              {[0, 1, 2, 3].flatMap((k) => row.map((a) => <AchCard key={`${a.id}-${k}`} a={a} hidden={k > 0} />))}
+            </div>
+          </div>
+        ))}
+      </Reveal>
     </section>
   );
 }
-
 export function Alumni() {
   const unis = [...ALUMNI_UNIVERSITIES, ...ALUMNI_UNIVERSITIES];
   return (
@@ -109,6 +124,9 @@ export function Alumni() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="v-orbit-wrap" y={60}>
+          <OrbitKampus />
+        </Reveal>
         <Reveal className="v-kampus-wrap">
           <PetaKampus />
         </Reveal>

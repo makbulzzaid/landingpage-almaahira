@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Check, Mail, MessageCircle, Minus, Plus, QrCode, Share2 } from 'lucide-react';
 import {
   FAQ_ITEMS,
@@ -14,7 +14,7 @@ import { useSalesToolkit, buildShareWhatsAppUrl } from '../components/SalesToolk
 import { daftarLinkProps, getSalesOverride, waLinkProps, type Channel } from '../utils/salesContact';
 import { track } from '../utils/analytics';
 import { Brand, NAV_LINKS } from './Top';
-import { Eyebrow, Reveal, SectionHead } from './ui';
+import { Eyebrow, Reveal, SectionHead, Words } from './ui';
 import { CountText } from './CountUp';
 
 const YEAR = new Date().getFullYear();
@@ -124,6 +124,9 @@ export function Pricing() {
 }
 
 export function Steps() {
+  const langkah = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: langkah, offset: ['start 85%', 'end 55%'] });
+  const garis = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
     <section id="daftar" className="v-section">
       <div className="v-container">
@@ -132,10 +135,19 @@ export function Steps() {
           title="Empat langkah menuju Al-Maahira."
           lead="Proses yang sederhana — bisa dilakukan dari mana saja, termasuk tes masuk secara online."
         />
-        <ol className="v-steps">
+        <ol className="v-steps" ref={langkah}>
+          <motion.span className="v-steps__line" style={{ scaleX: garis }} aria-hidden="true" />
           {REGISTRATION_STEPS.map((s, i) => (
-            <Reveal as="li" key={s.number} delay={i * 0.07} className="v-card v-step">
-              <span className="v-step__num">{s.number}</span>
+            <Reveal as="li" key={s.number} delay={i * 0.12} className="v-card v-step">
+              <motion.span
+                className="v-step__num"
+                initial={{ scale: 0, rotate: -20 }}
+                whileInView={{ scale: 1, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ type: 'spring', stiffness: 260, damping: 15, delay: 0.25 + i * 0.12 }}
+              >
+                {s.number}
+              </motion.span>
               <h3 className="v-h4">{s.title}</h3>
               <p className="v-text">{s.summary}</p>
               <p className="v-step__note">{s.note}</p>
@@ -206,6 +218,11 @@ export function Faq() {
 
 export function ContactAndFooter() {
   const chooserLink = useChooserLink();
+  // cahaya latar CTA membesar & naik mengikuti scroll (seperti penutup Payflux)
+  const cta = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: ctaP } = useScroll({ target: cta, offset: ['start end', 'center center'] });
+  const glowScale = useTransform(ctaP, [0, 1], [0.6, 1.15]);
+  const glowOpacity = useTransform(ctaP, [0, 1], [0.2, 1]);
   const { openToolkit } = useSalesToolkit();
   const sales = getSalesOverride();
   const shareUrl =
@@ -221,9 +238,13 @@ export function ContactAndFooter() {
     <>
       <section id="kontak" className="v-section v-cta-wrap prefooter">
         <div className="v-container">
-          <Reveal className="v-cta">
+          <div ref={cta}>
+          <Reveal className="v-cta" y={80} scale={0.96}>
+            <motion.span className="v-cta__glow" style={{ scale: glowScale, opacity: glowOpacity }} aria-hidden="true" />
             <Eyebrow tone="light">Contact Person</Eyebrow>
-            <h2 className="v-h2">Siapkan masa depan ananda mulai hari ini.</h2>
+            <h2 className="v-h2">
+              <Words text="Siapkan masa depan ananda mulai hari ini." delay={0.15} />
+            </h2>
             <p className="v-lead">
               {sales.name
                 ? `Konsultasi langsung bersama ${sales.name} — jawaban cepat seputar kuota, tes, dan biaya.`
@@ -252,6 +273,7 @@ export function ContactAndFooter() {
               </a>
             </div>
           </Reveal>
+          </div>
         </div>
       </section>
 

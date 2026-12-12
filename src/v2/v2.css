@@ -3316,3 +3316,558 @@ ul {
     overflow-x: auto;
   }
 }
+
+/* =====================================================================
+ * ANIMASI GAYA PAYFLUX
+ * ===================================================================== */
+
+/* judul kata demi kata */
+.v-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.v-word__in {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+.v-mark .v-word__in {
+  white-space: nowrap;
+}
+
+/* titik eyebrow berdenyut */
+.v-eyebrow__dot {
+  position: relative;
+}
+
+.v-eyebrow__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: v-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes v-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  80%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* menu atas turun saat halaman dibuka */
+.v-nav {
+  animation: v-drop 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes v-drop {
+  from {
+    translate: 0 -120%;
+    opacity: 0;
+  }
+}
+
+/* cahaya latar hero muncul & bergerak pelan */
+.v-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.v-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -20% -10% auto;
+  height: 120%;
+  background:
+    radial-gradient(40% 45% at 70% 35%, rgb(233 166 65 / 0.22), transparent 70%),
+    radial-gradient(35% 40% at 20% 20%, rgb(0 41 96 / 0.12), transparent 70%);
+  animation:
+    v-glow-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    v-glow-drift 14s ease-in-out 1.6s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes v-glow-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes v-glow-drift {
+  to {
+    translate: -4% 3%;
+    scale: 1.06;
+  }
+}
+
+.v-hero__img img {
+  will-change: transform;
+}
+
+.v-float {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* kartu: terangkat saat disorot, foto sedikit membesar */
+.v-card,
+.v-why__item,
+.v-timeline__item {
+  transition:
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s;
+}
+
+@media (hover: hover) {
+  .v-card:hover,
+  .v-why__item:hover,
+  .v-timeline__item:hover {
+    translate: 0 -4px;
+    box-shadow: 0 18px 40px -18px rgb(0 25 79 / 0.25);
+  }
+
+  .v-peta.v-card:hover,
+  .v-kampus.v-card:hover,
+  .v-cta:hover {
+    translate: none;
+  }
+
+  .v-bento__img img,
+  .v-overseas__img img,
+  .v-why__img img {
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .v-card:hover .v-bento__img img,
+  .v-card:hover .v-overseas__img img,
+  .v-why__item:hover .v-why__img img {
+    transform: scale(1.05);
+  }
+
+  .v-btn svg {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .v-btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ---------- Kenapa: bagian menempel (sticky scroll) ---------- */
+.v-whyx__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: 32px;
+}
+
+.v-whyx__head .v-head {
+  max-width: 640px;
+  margin-bottom: 0;
+}
+
+.v-whyx {
+  position: relative;
+}
+
+.v-whyx__sticky {
+  position: sticky;
+  top: 96px;
+  height: calc(100vh - 120px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.v-whyx__tabs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.v-whyx__tab {
+  position: relative;
+  padding: 18px 0 20px;
+}
+
+.v-whyx__tab button {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+
+.v-whyx__tab button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.v-whyx__tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.v-whyx__q {
+  font-family: var(--font-head);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #9a958d;
+  transition: color 0.3s;
+}
+
+.v-whyx__tab.is-active .v-whyx__q {
+  color: var(--navy);
+}
+
+.v-whyx__tab.is-active .v-whyx__tag {
+  color: var(--gold-2);
+}
+
+.v-whyx__a {
+  overflow: hidden;
+}
+
+.v-whyx__a p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.v-whyx__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.v-whyx__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+  transform-origin: left;
+}
+
+.v-whyx__visual {
+  position: relative;
+  height: min(100%, 620px);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  background: var(--navy-2);
+}
+
+.v-whyx__visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v-whyx__visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgb(0 25 79 / 0.75));
+  pointer-events: none;
+}
+
+.v-whyx__proof {
+  position: absolute;
+  z-index: 1;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  color: #fff;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.v-whyx__num {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.v-whyx__proof p {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.v-whyx__proof svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+.v-why__img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.v-why__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- orbit logo kampus ---------- */
+.v-orbit-wrap {
+  margin-top: 56px;
+}
+
+.v-orbit {
+  --size: min(640px, 92vw);
+  --r-dalam: calc(var(--size) * 0.283);
+  --r-luar: calc(var(--size) * 0.45);
+  --logo: clamp(40px, 9vw, 64px);
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.v-orbit__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.v-orbit__lines circle {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+
+.v-orbit__lines circle:last-child {
+  stroke: #e9d6b0;
+  stroke-dasharray: 4 6;
+}
+
+.v-orbit__ring {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: v-orbit-spin 70s linear infinite;
+}
+
+.v-orbit__ring--dalam {
+  --r: var(--r-dalam);
+  animation-duration: 55s;
+  animation-direction: reverse;
+}
+
+.v-orbit__ring--luar {
+  --r: var(--r-luar);
+}
+
+.v-orbit__slot {
+  position: absolute;
+  width: var(--logo);
+  height: var(--logo);
+}
+
+.v-orbit__logo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 24px -10px rgb(0 25 79 / 0.3);
+}
+
+.v-orbit__logo img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  animation: v-orbit-spin 70s linear infinite reverse;
+}
+
+.v-orbit__ring--dalam .v-orbit__logo img {
+  animation-duration: 55s;
+  animation-direction: normal;
+}
+
+@keyframes v-orbit-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.v-orbit:hover .v-orbit__ring,
+.v-orbit:hover .v-orbit__logo img {
+  animation-play-state: paused;
+}
+
+.v-orbit__center {
+  position: relative;
+  z-index: 1;
+  max-width: calc(var(--r-dalam) * 1.55);
+  text-align: center;
+  display: grid;
+  gap: 8px;
+}
+
+.v-orbit__eyebrow {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+.v-orbit__title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.2rem, 3.2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+.v-orbit__sub {
+  margin: 0;
+  font-size: clamp(0.78rem, 1.8vw, 0.92rem);
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .v-orbit__eyebrow,
+  .v-orbit__sub {
+    display: none;
+  }
+
+  .v-orbit__center {
+    max-width: calc(var(--r-dalam) * 1.35);
+  }
+
+  .v-orbit__title {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- prestasi: dua baris berlawanan ---------- */
+.v-marquee-rows {
+  display: grid;
+  gap: 16px;
+}
+
+.v-marquee--rev .v-marquee__track {
+  animation-direction: reverse;
+  animation-duration: 70s;
+}
+
+/* ---------- garis langkah & timeline tergambar mengikuti scroll ---------- */
+.v-steps,
+.v-timeline {
+  position: relative;
+}
+
+.v-steps__line,
+.v-timeline__line {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .v-steps__line,
+  .v-timeline__line {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    left: 4%;
+    right: 4%;
+    top: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    transform-origin: left;
+    border-radius: 2px;
+  }
+
+  .v-timeline__line {
+    top: 34px;
+  }
+
+  .v-step,
+  .v-timeline__item {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ---------- CTA penutup: cahaya membesar ---------- */
+.v-cta {
+  isolation: isolate;
+}
+
+.v-cta__glow {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -40%;
+  width: 120%;
+  aspect-ratio: 1.6;
+  margin-left: -60%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(233 166 65 / 0.45), rgb(233 166 65 / 0.08) 60%, transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-eyebrow__dot::after,
+  .v-nav,
+  .v-hero::before,
+  .v-orbit__ring,
+  .v-orbit__logo img {
+    animation: none !important;
+  }
+}
