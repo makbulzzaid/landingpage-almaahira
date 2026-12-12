@@ -50,7 +50,7 @@ export function MobileStickyCta() {
         >
           <a
             {...daftarLinkProps('mobile_sticky')}
-            className="pill-btn pill-btn--outline-dark pill-btn--sm mobile-sticky-cta__btn"
+            className="v-btn v-btn--ghost v-btn--sm mobile-sticky-cta__btn"
             id="mobile-sticky-daftar"
           >
             <span>Daftar Online</span>
@@ -58,7 +58,7 @@ export function MobileStickyCta() {
           </a>
           <a
             {...chooserLink('mobile_sticky', 'kuota dan jadwal tes PPDB')}
-            className="pill-btn pill-btn--white pill-btn--sm mobile-sticky-cta__btn"
+            className="v-btn v-btn--primary v-btn--sm mobile-sticky-cta__btn"
             id="mobile-sticky-wa"
           >
             <MessageCircle size={14} />

@@ -18,11 +18,14 @@ export function useSalesToolkit() {
 }
 
 const PITCH_JUMPS = [
+  { label: 'Profil Al-Maahira', href: '#profil', hint: 'Visi, Misi, Akreditasi' },
   { label: 'Kenapa Al-Maahira', href: '#kenapa', hint: 'Masalah & Solusi' },
   { label: 'Prestasi Nyata', href: '#prestasi', hint: '1.380+ Medali' },
   { label: 'Alumni PTN & PTLN', href: '#alumni', hint: '86,16% Angk. 3' },
-  { label: '4 Pilar Kurikulum', href: '#kurikulum', hint: 'Tahfidz & Akademik' },
-  { label: 'Jenjang & Biaya', href: '#jenjang', hint: 'SMP / SMA / Takhasus' },
+  { label: 'Pilar Kurikulum', href: '#kurikulum', hint: 'Tahfidz & Akademik' },
+  { label: 'Kalender PPDB', href: '#kalender', hint: 'Sistem Indent' },
+  { label: 'Sebaran Santri', href: '#sebaran', hint: '1.626 Santri' },
+  { label: 'Jenjang & Biaya', href: '#biaya', hint: 'SMP / SMA / Takhasus' },
   { label: 'Jadwal & Aturan Asrama', href: '#asrama', hint: '03.00–22.00' },
   { label: 'Lokasi & Peta Kampus', href: '#lokasi', hint: '8 mnt Exit Tol' },
   { label: 'Cara Daftar & Indent', href: '#daftar', hint: '4 Langkah' },

@@ -3,19 +3,11 @@ import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { ContactChooserProvider } from './components/ContactChooser';
 import { SalesToolkitProvider, useSalesToolkit } from './components/SalesToolkit';
-import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { TrustBar } from './components/TrustBar';
-import { WhyParentsChoose } from './components/WhyParentsChoose';
-import { AchievementsAndAlumni, OverseasSection } from './components/OverseasAndAchievements';
-import { AboutMarquee } from './components/AboutMarquee';
-import { CurriculumStack } from './components/CurriculumStack';
-import { ProgramsSection, FacilitiesSection } from './components/FacilitiesAndPrograms';
-import { BoardingSchedule } from './components/BoardingSchedule';
-import { RegistrationSteps } from './components/RegistrationSteps';
-import { Faq } from './components/Faq';
-import { PreFooterAndFooter } from './components/PreFooterAndFooter';
 import { MobileStickyCta } from './components/MobileStickyCta';
+import { AnnouncementBar, Hero, Nav, Profile } from './v2/Top';
+import { Boarding, Curriculum, Extracurricular, PpdbCalendar, WhyParents } from './v2/Program';
+import { Achievements, Alumni, Distribution, Facilities, Overseas } from './v2/Showcase';
+import { ContactAndFooter, Faq, Pricing, Steps } from './v2/Convert';
 import { getSalesOverride } from './utils/salesContact';
 import { initAnalytics } from './utils/analytics';
 
@@ -27,7 +19,7 @@ function SalesBanner() {
   return (
     <button
       type="button"
-      className="sales-banner sales-banner--interactive"
+      className="sales-banner"
       role="status"
       aria-live="polite"
       onClick={() => openToolkit('pitch')}
@@ -51,9 +43,10 @@ export function App() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      anchors: { offset: -80 },
     });
 
     let rafId = 0;
@@ -73,22 +66,26 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <ContactChooserProvider>
         <SalesToolkitProvider>
-          <Navbar />
+          <AnnouncementBar />
+          <Nav />
           <main>
             <Hero />
-            <TrustBar />
-            <WhyParentsChoose />
-            <AchievementsAndAlumni />
-            <AboutMarquee />
-            <CurriculumStack />
-            <ProgramsSection />
-            <BoardingSchedule />
-            <FacilitiesSection />
-            <OverseasSection />
-            <RegistrationSteps />
+            <Profile />
+            <WhyParents />
+            <Curriculum />
+            <PpdbCalendar />
+            <Extracurricular />
+            <Boarding />
+            <Overseas />
+            <Achievements />
+            <Alumni />
+            <Distribution />
+            <Facilities />
+            <Pricing />
+            <Steps />
             <Faq />
-            <PreFooterAndFooter />
           </main>
+          <ContactAndFooter />
 
           <MobileStickyCta />
           <SalesBanner />

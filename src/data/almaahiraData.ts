@@ -697,6 +697,102 @@ export const ALUMNI_UNIVERSITIES = [
   'UIN Malang',
 ];
 
+/* ============================================================
+ * Data tambahan landing v2 — sumber: Rekap Knowledge Base Front Office (11 Des 2026)
+ * & Rapat Marketing 10 Des 2026. Data [KONFLIK]/[TIDAK DITEMUKAN] sengaja tidak ditampilkan.
+ * ============================================================ */
+
+export const PROFILE_FACTS = [
+  { label: 'Berdiri', value: '2019', note: 'Angkatan perdana lulus 10 Juni 2023' },
+  { label: 'Yayasan', value: 'Tazkiyatun Nafsi', note: 'Yayasan Pendidikan Malang, sejak 2006' },
+  { label: 'Jenjang', value: 'SMP & SMA', note: 'NPSN 70002481 · 70003968' },
+  { label: 'Akreditasi', value: 'A', note: 'SMP & SMA (BAN-S/M)' },
+];
+
+export const PROFILE_UNITS = [
+  "Ma'had Aly Al-Maahira (Pengkaderan Musyrifah)",
+  'Al-Maahira Language Center',
+  'Travel Al-Maahira',
+];
+
+export const PROFILE_VISION =
+  'Terwujudnya prestasi yang unggul, budaya ramah lingkungan, fokus pada Islamic Value, Excellent Academic, and Friendly Based Education berdasarkan Al-Qur’an dan As-Sunnah.';
+
+export const PROFILE_MISSION = [
+  'Menanamkan aqidah, akhlak, dan muamalah berdasarkan Al-Qur’an & As-Sunnah',
+  'Menyiapkan generasi penghafal Al-Qur’an',
+  'Meningkatkan kompetensi guru untuk prestasi nasional & internasional',
+  'Membangun budaya ramah lingkungan',
+  'Membekali life skill sesuai minat & bakat santri',
+];
+
+export interface CalendarItem {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+/** Mekanisme PPDB publik. Tanggal pasti gelombang belum ditetapkan → tidak ditulis. */
+export const PPDB_CALENDAR: CalendarItem[] = [
+  {
+    id: 'indent-smp',
+    label: 'Mulai kelas 4 SD',
+    title: 'Indent jenjang SMP',
+    description: 'Orang tua dapat mengamankan kursi SMP sejak ananda duduk di kelas 4 SD melalui sistem Indent / Rolling.',
+  },
+  {
+    id: 'indent-sma',
+    label: 'Mulai kelas 7 SMP',
+    title: 'Indent jenjang SMA',
+    description: 'Pendaftaran SMA dibuka sejak kelas 7 SMP — untuk santri internal maupun dari sekolah lain.',
+  },
+  {
+    id: 'gelombang',
+    label: '2 Gelombang',
+    title: 'Ditutup saat kuota penuh',
+    description: 'Setiap tahun ajaran terdiri dari 2 gelombang pendaftaran dan dapat ditutup sewaktu-waktu jika kuota terpenuhi.',
+  },
+  {
+    id: 'tes',
+    label: 'Offline / Online',
+    title: 'Tes masuk fleksibel',
+    description: 'Tes seleksi dapat diikuti di kampus atau secara online. Open Campus & tes on-spot juga digelar di beberapa kota.',
+  },
+];
+
+/**
+ * Jadwal live streaming PPDB (Rapat 10 Des 2026). Tanggal mulai belum ditetapkan,
+ * jadi `tampil` = false. Ubah ke true setelah tim media memastikan jadwal berjalan.
+ */
+export const LIVE_STREAMING = {
+  tampil: false,
+  slots: [
+    { hari: 'Selasa & Kamis', jam: '16.00 – 17.30 WIB' },
+    { hari: 'Sabtu & Ahad', jam: '09.00 – 10.30 WIB' },
+  ],
+  catatan: 'Dipandu 2 host (Akademik & PPDB) — tanya langsung seputar kurikulum, asrama, dan pendaftaran.',
+};
+
+export const STUDENT_COMPOSITION = [
+  { unit: 'SMP', putra: 175, putri: 784, total: 959, rombel: 32 },
+  { unit: 'SMA', putra: 94, putri: 573, total: 667, rombel: 20 },
+];
+
+export const FEE_INCLUDED = [
+  'Makan 3× sehari dengan menu gizi seimbang',
+  'Laundry seragam (termasuk dalam SPP bulanan)',
+  'Layanan kesehatan Al-Maahira Medical Center',
+  'Kamar suite ber-AC, 10 santri per kamar',
+];
+
+export const FEE_EXTRA = [
+  'Wisuda',
+  'Rekreasi / outbond & studi banding',
+  'Program overseas & umroh',
+  'Laundry pakaian non-seragam',
+];
+
 export interface ParentConcern {
   id: string;
   tag: string;
