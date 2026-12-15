@@ -545,6 +545,21 @@ ul {
   width: auto;
 }
 
+/* logo & tombol Konsultasi PPDB di navbar — sedikit lebih besar */
+.v-nav__brand .v-brand {
+  padding: 8px 14px;
+}
+
+.v-nav__brand .v-brand img {
+  height: 34px;
+}
+
+.v-nav__actions #nav-cta-ppdb {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 0.95rem;
+}
+
 .v-brand--light {
   background: transparent;
   padding: 0;
